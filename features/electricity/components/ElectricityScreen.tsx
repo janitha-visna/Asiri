@@ -1,4 +1,4 @@
-import { ScrollView } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
@@ -20,10 +20,12 @@ export function ElectricityScreen() {
   const recent = useRecentReadings();
 
   return (
-    <ScrollView
+    <KeyboardAwareScrollView
       className="flex-1 bg-background"
       contentContainerClassName="gap-4 p-4"
-      contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
+      contentContainerStyle={{ flexGrow: 1, paddingBottom: insets.bottom + 24 }}
+      keyboardShouldPersistTaps="handled"
+      bottomOffset={24}
     >
       {/* Section 1 — Electricity Consumption Analytics */}
       {analytics.status === "loading" && <ElectricitySummaryCardsSkeleton />}
@@ -74,6 +76,6 @@ export function ElectricityScreen() {
           />
         </CardContent>
       </Card>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }

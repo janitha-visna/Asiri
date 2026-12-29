@@ -1,12 +1,7 @@
 ﻿// features/data-entry/ServiceJobScreen.tsx
 import React from "react";
-import {
-  View,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  Alert,
-} from "react-native";
+import { View, Alert } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
@@ -69,30 +64,26 @@ export function ServiceJobScreen() {
       </View>
 
       {/* Main Form Body */}
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      <KeyboardAwareScrollView
         className="flex-1"
+        contentContainerClassName="gap-4 p-4"
+        contentContainerStyle={{ paddingBottom: 24 }}
+        keyboardShouldPersistTaps="handled"
+        bottomOffset={24}
       >
-        <ScrollView
-          className="flex-1"
-          contentContainerClassName="gap-4 p-4"
-          contentContainerStyle={{ paddingBottom: 24 }}
-          keyboardShouldPersistTaps="handled"
-        >
-          <VehicleSection />
-          <CustomerSection />
-          <JobDateSection />
-          <MeterReadingSection />
-          <ServicePackageSection />
-          <ServiceList />
-          <PriceSection />
-        </ScrollView>
+        <VehicleSection />
+        <CustomerSection />
+        <JobDateSection />
+        <MeterReadingSection />
+        <ServicePackageSection />
+        <ServiceList />
+        <PriceSection />
+      </KeyboardAwareScrollView>
 
-        {/* Sticky Save Bar */}
-        <View style={{ paddingBottom: insets.bottom }}>
-          <SaveBar />
-        </View>
-      </KeyboardAvoidingView>
+      {/* Sticky Save Bar */}
+      <View style={{ paddingBottom: insets.bottom }}>
+        <SaveBar />
+      </View>
     </View>
   );
 }

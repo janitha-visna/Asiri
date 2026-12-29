@@ -1,6 +1,7 @@
 // app/_layout.tsx
 import { PortalHost } from "@rn-primitives/portal";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 import { Drawer } from "expo-router/drawer";
 import {
   DarkTheme,
@@ -32,7 +33,8 @@ export default function RootLayout() {
   }, [colorScheme]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <KeyboardProvider>
+      <QueryClientProvider client={queryClient}>
       <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
         <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
 
@@ -91,5 +93,6 @@ export default function RootLayout() {
         <PortalHost />
       </ThemeProvider>
     </QueryClientProvider>
+    </KeyboardProvider>
   );
 }
